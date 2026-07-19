@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thank you — Donate For No Reason</title>
+    <meta name="description" content="You donated for absolutely no reason. Legendary." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="stage centered" role="main">
+      <div class="success-check" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="120" height="120">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3" />
+          <path
+            d="M28 52 L44 68 L74 34"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <h1 class="title">Congratulations.</h1>
+      <p class="subtitle static">You donated for absolutely no reason.</p>
+      <a id="again" href="/" class="btn btn-primary" style="margin-top: 2rem">
+        <span class="btn-amount">Do it again</span>
+      </a>
+    </main>
+    <canvas id="confetti-canvas" aria-hidden="true"
+      style="position:fixed;inset:0;pointer-events:none;z-index:800"></canvas>
+    <audio id="audio-applause" src="/sounds/applause.mp3" preload="none"></audio>
+    <audio id="audio-achievement" src="/sounds/achievement.mp3" preload="none"></audio>
+    <script>
+      (() => {
+        const amt = Number(sessionStorage.getItem("dfnr-pending-amount") || 0);
+        sessionStorage.removeItem("dfnr-pending-amount");
+        sessionStorage.setItem("dfnr-donated", "1");
+
+        // "Do it again" — pass amount back so index page can celebrate too
+        const again = document.getElementById("again");
+        if (again && amt) again.href = "/?donated=" + amt;
+
+        const firstKey = "dfnr-first-donation";
+        const isFirst = !localStorage.getItem(firstKey);
+        if (isFirst) localStorage.setItem(firstKey, "1");
+
+        function play(id) {
+          const a = document.getElementById(id);
+          if (!a || !a.src) return;
+          try { a.play().catch(() => {}); } catch {}
+        }
+        if (isFirst) play("audio-achievement");
+
+        if (amt >= 100) {
+          play("audio-applause");
+          const c = document.getElementById("confetti-canvas");
+          const ctx = c.getContext("2d");
+          c.width = innerWidth; c.height = innerHeight;
+          const colors = ["#111","#666","#000","#eab308","#ef4444","#3b82f6","#22c55e"];
+          const P = Array.from({length: 220}, () => ({
+            x: c.width/2, y: c.height/2,
+            vx:(Math.random()-.5)*20, vy:(Math.random()-1)*20,
+            g:.4+Math.random()*.2, s:4+Math.random()*6,
+            col:colors[(Math.random()*colors.length)|0],
+            r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3,
+          }));
+          const start = performance.now();
+          (function loop(now){
+            ctx.clearRect(0,0,c.width,c.height);
+            P.forEach(p => {
+              p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+              ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+              ctx.fillStyle = p.col;
+              ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.5);
+              ctx.restore();
+            });
+            if (now-start<4500) requestAnimationFrame(loop);
+          })(start);
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Donate For No Reason — Support absolutely nothing</title>
+    <meta
+      name="description"
+      content="Donate to the website owner for absolutely no reason. A tiny experiment in financial irresponsibility."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="/" />
+    <link rel="icon" href="/images/favicon.png" type="image/png" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Donate For No Reason" />
+    <meta
+      property="og:description"
+      content="Donate to the website owner for absolutely no reason."
+    />
+    <meta property="og:url" content="/" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Donate For No Reason" />
+    <meta
+      name="twitter:description"
+      content="Support absolutely nothing. Financial irresponsibility starts here."
+    />
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Donate For No Reason",
+        "url": "/",
+        "description": "Donate to the website owner for absolutely no reason."
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- Loading screen -->
+    <div id="loading-screen" aria-hidden="true">
+      <div class="loading-dot"></div>
+    </div>
+
+    <!-- Theme toggle -->
+    <button
+      id="theme-toggle"
+      class="theme-toggle"
+      aria-label="Toggle dark mode"
+      title="Toggle dark mode"
+    >
+      <span aria-hidden="true">◐</span>
+    </button>
+
+    <main class="stage" role="main">
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title" class="title">
+          Donate to the website owner
+          <span class="quoted">"for no reason"</span>
+        </h1>
+
+        <p
+          id="subtitle"
+          class="subtitle"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          My coffee is expensive.
+        </p>
+
+        <div class="buttons" role="group" aria-label="Donation options">
+          <button class="btn btn-primary" data-amount="1" aria-label="Donate one dollar">
+            <span class="btn-amount">$1</span>
+          </button>
+          <button class="btn btn-primary" data-amount="5" aria-label="Donate five dollars">
+            <span class="btn-amount">$5</span>
+          </button>
+          <button
+            id="btn-hundred"
+            class="btn btn-primary btn-runaway"
+            data-amount="100"
+            aria-label="Donate one hundred dollars"
+          >
+            <span class="btn-amount">$100</span>
+          </button>
+          <button
+            id="btn-custom"
+            class="btn btn-secondary"
+            aria-label="Donate a custom amount"
+          >
+            <span class="btn-amount">Custom Amount</span>
+          </button>
+        </div>
+
+        <p class="hint">Every refresh is another bad decision.</p>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats" aria-label="Live donation statistics">
+        <div class="stat">
+          <div class="stat-value" data-stat="donors">0</div>
+          <div class="stat-label">People who donated for absolutely no reason</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" data-stat="almostDonors">0</div>
+          <div class="stat-label">People who almost donated</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" data-stat="totalMoney">$0</div>
+          <div class="stat-label">Total money wasted</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" data-stat="averageDonation">$0</div>
+          <div class="stat-label">Average bad decision</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" data-stat="largestDonation">$0</div>
+          <div class="stat-label">Largest questionable decision</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value stat-text" data-stat="latestDonation">—</div>
+          <div class="stat-label">Latest donor</div>
+        </div>
+      </section>
+    </main>
+
+    <button id="broke-btn" class="broke-btn" aria-label="I'm broke">
+      I'm broke.
+    </button>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> Donate For No Reason. Absurdly yours.</span>
+    </footer>
+
+    <!-- 100$ confirmation modal -->
+    <div
+      id="modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <h2 id="modal-title">Are you absolutely sure you're okay?</h2>
+        <p>This is $100. For no reason. At all.</p>
+        <div class="modal-actions">
+          <button id="modal-yes" class="btn btn-primary">YES</button>
+          <button id="modal-no" class="btn btn-secondary">NO</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievement popup -->
+    <div id="achievement" class="achievement" role="status" aria-live="polite" hidden>
+      <div class="achievement-icon" aria-hidden="true">🏆</div>
+      <div>
+        <div class="achievement-title">Achievement Unlocked</div>
+        <div class="achievement-sub">Financially Questionable Decisions</div>
+      </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Audio -->
+    <audio id="audio-song" src="/sounds/song.mp3" loop preload="none"></audio>
+    <audio id="audio-click" src="/sounds/click.mp3" preload="none"></audio>
+    <audio id="audio-achievement" src="/sounds/achievement.mp3" preload="none"></audio>
+    <audio id="audio-applause" src="/sounds/applause.mp3" preload="none"></audio>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>

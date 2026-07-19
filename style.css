@@ -1,0 +1,432 @@
+/* =================================================================
+   Donate For No Reason — Design System
+   Minimal, Apple-inspired. Black on white. Elegant.
+   ================================================================= */
+
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #6b6b6b;
+  --line: rgba(0, 0, 0, 0.08);
+  --card: #ffffff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.25);
+  --radius: 999px;
+  --radius-card: 24px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0a0a0a;
+  --fg: #f5f5f5;
+  --muted: #9a9a9a;
+  --line: rgba(255, 255, 255, 0.1);
+  --card: #141414;
+  --shadow-md: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: hidden;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+/* ---------- Loading screen ---------- */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s var(--ease), visibility 0.5s var(--ease);
+}
+#loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+.loading-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--fg);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.6); opacity: 0.4; }
+}
+
+/* ---------- Layout ---------- */
+.stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 1.5rem 8rem;
+  gap: 4rem;
+}
+.stage.centered { justify-content: center; gap: 1rem; text-align: center; }
+
+.hero {
+  max-width: 900px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: rise 0.9s var(--ease) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Title ---------- */
+.title {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0;
+}
+.quoted {
+  display: block;
+  font-weight: 300;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- Subtitle ---------- */
+.subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: var(--muted);
+  margin: 0;
+  min-height: 2.4em;
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  max-width: 640px;
+}
+.subtitle.fading {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.subtitle.static { min-height: 0; }
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+  opacity: 0.7;
+}
+
+/* ---------- Buttons ---------- */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 1.2rem 2.2rem;
+  border-radius: var(--radius);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
+    background 0.3s var(--ease), color 0.3s var(--ease);
+  will-change: transform;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+.btn-primary {
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: var(--shadow-md);
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--fg);
+  border: 1.5px solid var(--line);
+}
+.btn-secondary:hover {
+  background: var(--fg);
+  color: var(--bg);
+  transform: translateY(-3px);
+}
+
+.btn-runaway { transition: transform 0.35s var(--ease), box-shadow 0.3s var(--ease); }
+
+/* Shake on 1$ */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  40% { transform: translateX(6px) rotate(1deg); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+.btn.shake { animation: shake 0.5s; }
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 1100px;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.stat:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.stat-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+.stat-value.stat-text {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Broke button ---------- */
+.broke-btn {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  opacity: 0.5;
+  transition: opacity 0.3s var(--ease);
+}
+.broke-btn:hover { opacity: 1; }
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  transition: transform 0.3s var(--ease), background 0.3s var(--ease);
+}
+.theme-toggle:hover { transform: rotate(180deg); }
+
+/* ---------- Footer ---------- */
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.7rem;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 500;
+  padding: 1rem;
+  backdrop-filter: blur(8px);
+  animation: fadeIn 0.3s var(--ease);
+}
+[data-theme="dark"] .modal { background: rgba(0, 0, 0, 0.75); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-card {
+  background: var(--card);
+  color: var(--fg);
+  border-radius: var(--radius-card);
+  padding: 2.5rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: zoom 0.4s var(--ease);
+}
+@keyframes zoom {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.modal-card h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+.modal-card p { color: var(--muted); margin: 0 0 1.75rem; }
+.modal-actions { display: flex; gap: 0.75rem; justify-content: center; }
+
+/* ---------- Achievement ---------- */
+.achievement {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-140%);
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: var(--shadow-lg);
+  z-index: 600;
+  transition: transform 0.6s var(--ease);
+  min-width: 320px;
+}
+.achievement.show { transform: translateX(-50%) translateY(0); }
+.achievement-icon { font-size: 2rem; }
+.achievement-title { font-weight: 700; font-size: 0.85rem; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+.achievement-sub  { font-weight: 600; font-size: 1.05rem; margin-top: 2px; }
+
+/* ---------- Toasts ---------- */
+.toasts {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 700;
+  max-width: min(360px, calc(100vw - 3rem));
+  pointer-events: none;
+}
+.toast {
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  transform: translateX(120%);
+  animation: toast-in 0.4s var(--ease) forwards;
+  pointer-events: auto;
+}
+.toast.big { font-size: 1.15rem; font-weight: 700; padding: 1.1rem 1.5rem; }
+.toast.leaving { animation: toast-out 0.4s var(--ease) forwards; }
+@keyframes toast-in  { to { transform: translateX(0); } }
+@keyframes toast-out { to { transform: translateX(120%); opacity: 0; } }
+
+/* ---------- Confetti canvas ---------- */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 800;
+}
+
+/* ---------- Success check ---------- */
+.success-check {
+  color: var(--fg);
+  animation: rise 0.8s var(--ease) both;
+}
+.success-check svg path,
+.success-check svg circle {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: draw 1.2s var(--ease) forwards;
+}
+.success-check svg path { animation-delay: 0.4s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .stage { padding: 4rem 1rem 6rem; gap: 3rem; }
+  .buttons { gap: 0.65rem; }
+  .btn { padding: 1rem 1.5rem; font-size: 1rem; min-width: 110px; }
+  .modal-card { padding: 1.75rem 1.25rem; }
+  .toasts { right: 1rem; left: 1rem; bottom: 1rem; max-width: none; }
+  .toast { transform: translateY(120%); }
+  @keyframes toast-in  { to { transform: translateY(0); } }
+  @keyframes toast-out { to { transform: translateY(120%); opacity: 0; } }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
